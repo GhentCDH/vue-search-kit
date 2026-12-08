@@ -171,6 +171,8 @@ export default defineComponent({
     methods: {
         formatValueToField(value) {
             if (value === null || value === undefined) {
+                // the inputs show this.range: empty them too when the model is reset
+                this.range = JSON.parse(JSON.stringify(this.default))
                 return JSON.parse(JSON.stringify(this.default))
             }
             const newValue = {
